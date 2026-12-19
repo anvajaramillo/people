@@ -23,7 +23,7 @@ public class PersonJpaAdapter implements IPersonPersistencePort {
         try {
             return personEntityMapper.toPerson(personRepository.save(personEntityMapper.toEntity(person)));
         } catch (DataIntegrityViolationException ex) {
-            throw new PersonAlreadyExistsException(ALREADY_EXISTS_MESSAGE.formatted(person.identificationNumber()));
+            throw new PersonAlreadyExistsException(ALREADY_EXISTS_MESSAGE.formatted(person.identificationNumber()), ex);
         }
     }
 

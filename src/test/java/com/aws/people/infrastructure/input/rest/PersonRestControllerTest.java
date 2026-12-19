@@ -73,7 +73,7 @@ class PersonRestControllerTest {
     @Test
     void savePersonReturnsConflictWhenPersonAlreadyExists() throws Exception {
         when(personHandler.savePerson(any(PersonRequestDto.class)))
-                .thenThrow(new PersonAlreadyExistsException("already exists"));
+                .thenThrow(new PersonAlreadyExistsException("already exists", new RuntimeException()));
 
         mockMvc.perform(post(BASE_URL)
                         .contentType(MediaType.APPLICATION_JSON)
